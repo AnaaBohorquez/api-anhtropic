@@ -1,0 +1,17 @@
+[
+  {
+    "task": "Write a Python function named 'list_untagged_ec2_instances' that takes a boto3 EC2 client and a tag key as arguments, and returns a list of instance IDs for all EC2 instances that do not have that tag key. The function should handle pagination.",
+    "format": "python",
+    "solution_criteria": "The function must be named 'list_untagged_ec2_instances' and accept an EC2 client and a tag key. It must use the describe_instances paginator (or manually handle NextToken) to cover all pages of results. It must iterate through reservations and instances, check each instance's Tags list (treating a missing 'Tags' key as no tags), and include the instance ID only if the specified tag key is absent. It must return a list of instance ID strings."
+  },
+  {
+    "task": "Create an IAM policy JSON document that grants read-only access (GetObject and ListBucket) to a single S3 bucket named 'company-reports-prod' and only to objects under the prefix 'finance/'. All other S3 access must not be granted.",
+    "format": "json",
+    "solution_criteria": "The JSON must be valid and include 'Version' set to '2012-10-17' and a 'Statement' array. It must grant s3:ListBucket on arn:aws:s3:::company-reports-prod, restricted with a Condition using StringLike on s3:prefix for 'finance/*' (or equivalent). It must grant s3:GetObject on arn:aws:s3:::company-reports-prod/finance/*. Effect must be 'Allow'. It must not include wildcard actions such as 's3:*' or resources such as '*', and must not grant write or delete permissions."
+  },
+  {
+    "task": "Write a regular expression that matches valid AWS S3 bucket ARNs or S3 object ARNs in the format 'arn:aws:s3:::bucket-name' or 'arn:aws:s3:::bucket-name/path/to/object'. Bucket names must be 3-63 characters long, consisting of lowercase letters, numbers, hyphens, and periods, and must begin and end with a letter or number.",
+    "format": "regex",
+    "solution_criteria": "The regex must match the literal prefix 'arn:aws:s3:::'. It must enforce a bucket name of 3-63 characters using only lowercase letters, digits, hyphens, and periods, starting and ending with a letter or digit (e.g., [a-z0-9][a-z0-9.-]{1,61}[a-z0-9]). It must optionally allow a '/' followed by an object key path. It must be anchored (^ and $) so that partial matches are rejected. It should match 'arn:aws:s3:::my-bucket' and 'arn:aws:s3:::my-bucket/folder/file.txt', and reject names that are too short, contain uppercase letters, or start or end with a hyphen."
+  }
+]
